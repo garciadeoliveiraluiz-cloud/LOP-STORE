@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOP Store</title>
+<meta name="description" content="Escolha o produto, fale com a gente pelo WhatsApp ou Instagram e receba o orçamento em reais. A LOP Store compra, acompanha o envio e entrega na sua casa.">
+<meta property="og:title" content="LOP Store">
+<meta property="og:description" content="Compras sob encomenda com orçamento em reais e entrega na sua casa.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2340E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232340E8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' text-anchor='middle' fill='white'%3ELOP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#0F1B2D;--blue:#2340E8;--yellow:#FFC93C;--bg:#F2F4F7;--white:#FFFFFF;--muted:#3B4659}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 7px #fff}
+.wrap{max-width:1120px;margin:0 auto}
+section,footer{padding:88px max(16px,env(safe-area-inset-left,0px))}
+.mono{font-family:'IBM Plex Mono',monospace;font-weight:500}
+.eyebrow{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.row{display:flex;flex-wrap:wrap}
+/* topo */
+.hero{background:var(--bg);padding-top:28px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em}
+.logo b{background:var(--blue);color:#fff;padding:2px 10px 3px;border-radius:4px;font-weight:800}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a.cta{background:var(--ink);color:#fff;font-weight:600;padding:0 20px;border-radius:4px}
+.hero-grid{gap:56px 48px;align-items:center}
+.hero-copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.lead{margin:0;max-width:520px;font-size:19px;line-height:1.55;color:var(--muted)}
+.note{max-width:520px;padding:16px 20px;background:#FFF3C4;border:2px solid var(--ink);border-radius:4px;display:flex;flex-direction:column;gap:6px}
+.note p{margin:0;font-size:16px;line-height:1.55}
+.note span{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.track{flex:1 1 340px;min-width:0;max-width:480px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:20px;box-shadow:10px 10px 0 var(--yellow)}
+.track .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag{background:var(--yellow);color:var(--ink);padding:3px 8px;border-radius:3px}
+.route{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:2px dashed #C3CAD6;border-bottom:2px dashed #C3CAD6;padding:16px 0;font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.02em}
+.route i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:20px;color:var(--blue)}
+.track ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.track li{display:flex;align-items:center;gap:14px;font-size:16px}
+.track li.todo{color:#5B6678}
+.dot{flex:none;width:14px;height:14px;border:2px solid #9AA4B5;border-radius:2px}
+.dot.done{background:var(--blue);border-color:var(--blue)}
+.dot.now{background:var(--yellow);border-color:var(--ink)}
+/* produtos */
+.white{background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{min-height:44px;padding:0 20px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;font:600 15px 'Inter',sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.shop{gap:32px;align-items:flex-start}
+.grid{flex:3 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:var(--bg);border:2px solid var(--ink);border-radius:6px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.pic{height:176px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px}
+.pic .cat{align-self:flex-start;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.pic svg{width:132px;height:110px}
+.pic svg *{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.card small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.add{width:100%;min-height:44px;background:var(--blue);color:#fff;border:0;border-radius:4px;font:600 15px 'Inter',sans-serif;cursor:pointer;margin-top:auto}
+.qty{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;background:var(--yellow);border:2px solid var(--ink);border-radius:4px;padding:0 6px;font-weight:600;font-size:15px}
+.qty button{width:44px;height:36px;background:transparent;border:0;font:500 22px 'IBM Plex Mono',monospace;color:var(--ink);cursor:pointer}
+.cart{flex:1 1 300px;min-width:0;max-width:420px;background:var(--ink);color:#fff;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:20px}
+.cart .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cart h3{font-size:24px}
+.cart .count{font-size:13px;color:var(--yellow)}
+.cart p{margin:0;font-size:16px;line-height:1.55;color:#C9D1DE}
+.cart ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.cart li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #2B3A52;padding-bottom:12px;font-size:15px;line-height:1.35}
+.cart li span:last-child{flex:none;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;color:var(--yellow)}
+.send{background:var(--yellow);color:var(--ink);text-align:center;padding:0 16px}
+.cart .small{font-size:14px}
+/* demais seções */
+.dark{background:var(--ink);color:#fff}
+.steps{gap:40px 32px}
+.step{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:14px;border-top:3px solid var(--yellow);padding-top:20px}
+.step span{font-size:13px;letter-spacing:.1em;color:var(--yellow)}
+.step h3{font-size:24px;letter-spacing:-.01em}
+.step p{margin:0;font-size:16px;line-height:1.6;color:#C9D1DE}
+.valor{gap:56px 64px;align-items:flex-start}
+.valor .txt{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.valor .txt p{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:520px}
+.quote{flex:1 1 360px;min-width:0;background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:28px}
+.quote .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:16px;display:block}
+.quote .l{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:2px dashed #C3CAD6;font-size:17px;font-weight:500}
+.quote .l span:last-child{font-size:13px;color:var(--blue)}
+.quote .total{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 16px;margin-top:8px;background:var(--yellow);border-radius:4px;font-family:'Archivo',sans-serif;font-weight:800;font-size:19px}
+.quote .total span:last-child{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px;text-align:right}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.pills li{padding:12px 20px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:16px}
+details{border-bottom:2px solid #D5DBE5;padding:4px 0}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--blue)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 20px;font-size:17px;line-height:1.65;color:var(--muted);max-width:680px}
+.contact{background:var(--blue);color:#fff}
+.contact .row{gap:48px;align-items:center;justify-content:space-between}
+.contact .copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.contact h2{font-size:clamp(34px,5vw,60px);line-height:1.03;letter-spacing:-.025em}
+.contact .copy p{margin:0;font-size:18px;line-height:1.55;color:#DCE3FF;max-width:520px}
+.links{flex:1 1 320px;min-width:0;max-width:460px;display:flex;flex-direction:column;gap:14px}
+.links a{display:flex;flex-direction:column;gap:4px;padding:18px 24px;border-radius:4px;text-decoration:none}
+.links a b{font-size:18px}
+.links a span{font-size:14px}
+.links .wa{background:var(--yellow);color:var(--ink)}
+.links .ig{border:2px solid #fff;color:#fff}
+footer{background:var(--ink);color:#C9D1DE;padding-top:32px;padding-bottom:32px}
+footer .row{justify-content:space-between;align-items:center;gap:12px 32px;font-size:13px}
+footer b{font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:600px){section{padding-top:64px;padding-bottom:64px}header{margin-bottom:48px}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap">
+<header>
+<a class="logo" href="#topo"><b>LOP</b><span>Store</span></a>
+<nav aria-label="Principal">
+<a href="#produtos">Produtos</a><a href="#como">Como funciona</a><a href="#valor">O valor</a><a href="#perguntas">Perguntas</a><a class="cta" href="#contato">Fazer pedido</a>
+</nav>
+</header>
+<div id="topo" class="row hero-grid">
+<div class="hero-copy">
+<p class="eyebrow mono">Compras sob encomenda</p>
+<h1>Você manda a mensagem. A gente leva o produto até a sua porta.</h1>
+<p class="lead">Escolha o produto, fale com a gente pelo WhatsApp ou pelo Instagram e receba o orçamento em reais. Nós compramos, acompanhamos o envio e entregamos na sua casa.</p>
+<div class="row" style="gap:12px">
+<a class="btn btn-blue" data-wa target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+<a class="btn btn-line" data-ig target="_blank" rel="noopener">Chamar no Instagram</a>
+</div>
+<div class="note" role="note"><span class="mono">Como pedir</span><p>Para encomendar, mande uma mensagem e conte o que você está procurando. Pode ser o link, uma foto ou só o nome do produto. A gente busca e responde com o orçamento.</p></div>
+</div>
+<div class="track">
+<div class="top mono"><span>Exemplo de acompanhamento</span><span class="tag">EXEMPLO</span></div>
+<div class="route"><span>PEDIDO</span><i aria-hidden="true">→</i><span>SUA CASA</span></div>
+<ol>
+<li><span class="dot done"></span>Pagamento confirmado</li>
+<li><span class="dot done"></span>Produto comprado</li>
+<li style="font-weight:600"><span class="dot now"></span>Em trânsito</li>
+<li class="todo"><span class="dot"></span>Na alfândega</li>
+<li class="todo"><span class="dot"></span>Entregue na sua casa</li>
+</ol>
+<p class="mono" style="margin:0;font-size:13px;color:var(--muted)">Rastreio enviado no seu WhatsApp</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="produtos" class="white">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<p class="eyebrow mono">Produtos</p>
+<h2>Escolha o que você quer e envie seu pedido.</h2>
+<p class="lead" style="max-width:none;font-size:18px">Adicione os produtos ao pedido e toque em enviar. A lista chega pronta no nosso WhatsApp e a gente responde com o valor final em reais. As imagens são ilustrativas. Na conversa você informa o modelo, o time, a cor e o tamanho que quer.</p>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="row shop">
+<div class="grid" id="grid"></div>
+<aside class="cart" aria-label="Seu pedido">
+<div class="head"><h3>Seu pedido</h3><span class="count mono" id="count">0 itens</span></div>
+<p id="empty">Nenhum produto ainda. Toque em "Adicionar ao pedido" nos itens que você quer.</p>
+<div id="filled" hidden style="display:flex;flex-direction:column;gap:20px">
+<ul id="items"></ul>
+<a class="btn send" id="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+<p class="small">A lista vai pronta para a conversa. Você confere e toca em enviar. Respondemos com o valor final.</p>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="como" class="dark">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:640px">
+<p class="eyebrow mono" style="color:var(--yellow)">Como funciona</p>
+<h2>Do primeiro recado à entrega, em quatro etapas.</h2>
+</div>
+<div class="row steps">
+<div class="step"><span class="mono">ETAPA 1</span><h3>Mande a mensagem</h3><p>Envie o link, a foto ou o nome do produto pelo WhatsApp ou pelo Instagram. Diga cor, tamanho e quantidade.</p></div>
+<div class="step"><span class="mono">ETAPA 2</span><h3>Receba o orçamento</h3><p>Respondemos com o valor final em reais, já com frete e impostos, e com a estimativa de prazo.</p></div>
+<div class="step"><span class="mono">ETAPA 3</span><h3>Pague por Pix ou cartão</h3><p>O pagamento é feito antes da compra. Só depois da confirmação nós encomendamos o seu produto.</p></div>
+<div class="step"><span class="mono">ETAPA 4</span><h3>Acompanhe até chegar</h3><p>Você recebe o código de rastreio e o aviso de cada mudança de status, até a entrega na sua casa.</p></div>
+</div>
+</div>
+</section>
+
+<section id="valor" class="white">
+<div class="wrap row valor">
+<div class="txt">
+<p class="eyebrow mono">O valor</p>
+<h2>Um preço só, combinado antes de você pagar.</h2>
+<p>Muitas compras têm custos que só aparecem no fim. Aqui eles entram no orçamento, para que você saiba o total em reais antes de fechar o pedido.</p>
+<p>O prazo varia conforme o produto e o tipo de envio. A estimativa vem junto com o orçamento.</p>
+</div>
+<div class="quote">
+<span class="t mono">O que entra no seu orçamento</span>
+<div class="l"><span>Produto</span><span class="mono">incluído</span></div>
+<div class="l"><span>Frete</span><span class="mono">incluído</span></div>
+<div class="l"><span>Impostos e taxas</span><span class="mono">incluído</span></div>
+<div class="l"><span>Entrega na sua casa</span><span class="mono">incluído</span></div>
+<div class="total"><span>Total em reais</span><span>informado antes do pagamento</span></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:clamp(28px,3.6vw,42px);line-height:1.1;max-width:720px">Achou o produto que quer? Manda o link.</h2>
+<ul class="pills"><li>Eletrônicos e acessórios</li><li>Casa e utilidades</li><li>Moda e acessórios</li><li>Beleza e cuidados</li><li>Brinquedos</li><li>Ferramentas</li></ul>
+<p style="margin:0;font-size:17px;line-height:1.6;color:var(--muted);max-width:640px">Aceitamos links de várias lojas online. Se não conseguirmos encomendar o produto, avisamos antes de qualquer cobrança.</p>
+</div>
+</section>
+
+<section id="perguntas" class="white">
+<div class="wrap" style="max-width:840px;display:flex;flex-direction:column;gap:40px">
+<h2>Perguntas frequentes</h2>
+<div style="border-top:2px solid var(--ink)">
+<details><summary>Como faço um pedido?</summary><p>Mande o link, a foto ou o nome do produto pelo WhatsApp ou pelo Instagram, com cor, tamanho e quantidade. Respondemos com o orçamento em reais.</p></details>
+<details><summary>Vou pagar imposto quando o pacote chegar?</summary><p>Não. Os impostos e taxas já entram no orçamento, então o valor que você aprova é o valor final.</p></details>
+<details><summary>Quanto tempo demora para chegar?</summary><p>Depende do produto e do tipo de envio. A estimativa de prazo vem no orçamento, e você acompanha cada etapa pelo código de rastreio.</p></details>
+<details><summary>Como posso pagar?</summary><p>Por Pix ou cartão. O pagamento acontece antes de a gente comprar o produto.</p></details>
+<details><summary>E se o produto chegar com problema?</summary><p>Fale com a gente pelo mesmo WhatsApp do pedido. Troca e garantia seguem o Código de Defesa do Consumidor.</p></details>
+</div>
+</div>
+</section>
+
+<section id="contato" class="contact">
+<div class="wrap row">
+<div class="copy">
+<h2>Qual produto você quer receber em casa?</h2>
+<p>Mande uma mensagem com o link ou a foto. O orçamento volta em reais, sem compromisso.</p>
+</div>
+<div class="links">
+<a class="wa" data-wa target="_blank" rel="noopener"><b>Pedir pelo WhatsApp</b><span class="mono" id="waText"></span></a>
+<a class="ig" data-ig target="_blank" rel="noopener"><b>Chamar no Instagram</b><span class="mono" id="igText"></span></a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap row"><b>LOP Store</b><span class="mono">CNPJ [SEU CNPJ] · Compras sob encomenda</span></div>
+</footer>
+
+<script>
+/* ===== CONFIGURE AQUI ===== */
+var WHATSAPP = '5555997165543';   // 55 + DDD + número, sem espaços
+var WHATSAPP_EXIBIDO = '(55) 99716-5543';
+var INSTAGRAM = 'lop.store00';    // sem o @
+
+var TIME = 'Time à sua escolha · valor no orçamento';
+var TAM = 'Modelo e tamanho no chat · valor no orçamento';
+var ORC = 'Valor no orçamento';
+/* Para trocar os produtos, edite esta lista. icon: shirt, sneaker, headphones, watch, speaker, lamp, backpack, box, bottle */
+var PRODUTOS = [
+  { id: 'c1', cat: 'camisetas', icon: 'shirt', name: 'Camisa de time titular', category: 'Camisetas de time', tint: '#DCE3FF', color: '#2340E8', note: TIME },
+  { id: 'c2', cat: 'camisetas', icon: 'shirt', name: 'Camisa de time reserva', category: 'Camisetas de time', tint: '#FFF3C4', color: '#E0A800', note: TIME },
+  { id: 'c3', cat: 'camisetas', icon: 'shirt', name: 'Camisa retrô', category: 'Camisetas de time', tint: '#E4E8EF', color: '#9AA4B5', note: TIME },
+  { id: 't1', cat: 'tenis', icon: 'sneaker', name: 'Tênis de corrida', category: 'Tênis', tint: '#FFF3C4', color: '#2340E8', note: TAM },
+  { id: 't2', cat: 'tenis', icon: 'sneaker', name: 'Tênis casual branco', category: 'Tênis', tint: '#E4E8EF', color: '#F2F4F7', note: TAM },
+  { id: 't3', cat: 'tenis', icon: 'sneaker', name: 'Tênis cano alto', category: 'Tênis', tint: '#DCE3FF', color: '#FFC93C', note: TAM },
+  { id: 'e1', cat: 'eletronicos', icon: 'headphones', name: 'Fone Bluetooth sem fio', category: 'Eletrônicos', tint: '#DCE3FF', color: '#2340E8', note: ORC },
+  { id: 'e2', cat: 'eletronicos', icon: 'watch', name: 'Smartwatch esportivo', category: 'Eletrônicos', tint: '#E4E8EF', color: '#0F1B2D', note: ORC },
+  { id: 'e3', cat: 'eletronicos', icon: 'speaker', name: 'Caixa de som portátil', category: 'Eletrônicos', tint: '#FFF3C4', color: '#2340E8', note: ORC },
+  { id: 'v1', cat: 'variados', icon: 'lamp', name: 'Luminária LED de mesa', category: 'Variados', tint: '#FFF3C4', color: '#FFC93C', note: ORC },
+  { id: 'v2', cat: 'variados', icon: 'backpack', name: 'Mochila impermeável', category: 'Variados', tint: '#DCE3FF', color: '#0F1B2D', note: ORC },
+  { id: 'v3', cat: 'variados', icon: 'box', name: 'Organizador de gavetas', category: 'Variados', tint: '#E4E8EF', color: '#9AA4B5', note: ORC },
+  { id: 'v4', cat: 'variados', icon: 'bottle', name: 'Garrafa térmica', category: 'Variados', tint: '#FFF3C4', color: '#2340E8', note: ORC }
+];
+var ABAS = [['todos', 'Todos'], ['camisetas', 'Camisetas de time'], ['tenis', 'Tênis'], ['eletronicos', 'Eletrônicos'], ['variados', 'Variados']];
+/* ===== FIM DA CONFIGURAÇÃO ===== */
+
+var ICONES = {
+  shirt: '<path d="M42 12 L18 26 L27 46 L38 41 L38 88 L82 88 L82 41 L93 46 L102 26 L78 12 Q60 28 42 12 Z" fill="currentColor"/><rect x="38" y="54" width="44" height="10" fill="#FFFFFF"/>',
+  sneaker: '<path d="M12 72 L12 50 Q30 48 44 38 L56 46 Q70 56 96 58 Q110 60 110 72 Z" fill="currentColor"/><rect x="10" y="72" width="102" height="12" rx="5" fill="#FFFFFF"/><path d="M48 46 L54 40 M58 51 L64 45 M68 55 L74 49" fill="none"/>',
+  headphones: '<path d="M26 62 A34 34 0 0 1 94 62" fill="none" style="stroke-width:7"/><rect x="16" y="58" width="20" height="32" rx="7" fill="currentColor"/><rect x="84" y="58" width="20" height="32" rx="7" fill="currentColor"/>',
+  watch: '<rect x="44" y="6" width="32" height="88" rx="8" fill="#FFFFFF"/><rect x="32" y="28" width="56" height="44" rx="13" fill="currentColor"/><path d="M60 40 L60 50 L68 54" fill="none"/>',
+  speaker: '<rect x="30" y="10" width="60" height="80" rx="13" fill="currentColor"/><circle cx="60" cy="32" r="9" fill="#FFFFFF"/><circle cx="60" cy="63" r="17" fill="#FFFFFF"/>',
+  lamp: '<path d="M60 52 L60 84" fill="none"/><path d="M38 16 L82 16 L94 52 L26 52 Z" fill="currentColor"/><rect x="38" y="84" width="44" height="8" rx="3" fill="#FFFFFF"/>',
+  backpack: '<path d="M48 24 Q60 4 72 24" fill="none"/><rect x="30" y="22" width="60" height="70" rx="20" fill="currentColor"/><rect x="42" y="58" width="36" height="24" rx="6" fill="#FFFFFF"/>',
+  box: '<rect x="20" y="30" width="80" height="56" rx="7" fill="currentColor"/><path d="M47 30 L47 86 M73 30 L73 86 M20 58 L100 58" fill="none"/>',
+  bottle: '<rect x="50" y="6" width="20" height="12" rx="3" fill="#FFFFFF"/><rect x="42" y="18" width="36" height="76" rx="10" fill="currentColor"/><path d="M42 44 L78 44" fill="none"/>'
+};
+
+var carrinho = {};
+var aba = 'todos';
+var $ = function (id) { return document.getElementById(id); };
+
+function linkWhats(texto) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto); }
+
+function mudar(id, q) {
+  if (q <= 0) delete carrinho[id]; else carrinho[id] = Math.min(q, 20);
+  desenhar();
+}
+
+function desenhar() {
+  $('tabs').innerHTML = ABAS.map(function (a) {
+    return '<button type="button" class="tab" aria-pressed="' + (a[0] === aba) + '" data-aba="' + a[0] + '">' + a[1] + '</button>';
+  }).join('');
+
+  var lista = PRODUTOS.filter(function (p) { return aba === 'todos' || p.cat === aba; });
+  $('grid').innerHTML = lista.map(function (p) {
+    var q = carrinho[p.id] || 0;
+    var acao = q === 0
+      ? '<button type="button" class="add" data-add="' + p.id + '">Adicionar ao pedido</button>'
+      : '<div class="qty"><button type="button" aria-label="Diminuir quantidade" data-dec="' + p.id + '">&#8722;</button><span>' + q + ' no pedido</span><button type="button" aria-label="Aumentar quantidade" data-inc="' + p.id + '">+</button></div>';
+    return '<div class="card"><div class="pic" style="background:' + p.tint + '"><span class="cat mono">' + p.category + '</span>' +
+      '<svg viewBox="0 0 120 100" aria-hidden="true" style="color:' + p.color + '">' + ICONES[p.icon] + '</svg></div>' +
+      '<div class="body"><div><h3>' + p.name + '</h3><small>' + p.note + '</small></div>' + acao + '</div></div>';
+  }).join('');
+
+  var itens = PRODUTOS.filter(function (p) { return carrinho[p.id]; });
+  var total = itens.reduce(function (s, p) { return s + carrinho[p.id]; }, 0);
+  $('count').textContent = total === 1 ? '1 item' : total + ' itens';
+  $('empty').hidden = total > 0;
+  $('filled').hidden = total === 0;
+  $('items').innerHTML = itens.map(function (p) {
+    return '<li><span>' + p.name + '</span><span>' + carrinho[p.id] + 'x</span></li>';
+  }).join('');
+  var linhas = itens.map(function (p) { return '- ' + carrinho[p.id] + 'x ' + p.name; }).join('\n');
+  $('send').href = linkWhats('Olá! Quero encomendar:\n' + linhas + '\n\nVou informar time, modelo, cor e tamanho aqui na conversa. Pode me passar o orçamento?');
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.aba) { aba = t.dataset.aba; desenhar(); }
+  else if (t.dataset.add) mudar(t.dataset.add, 1);
+  else if (t.dataset.inc) mudar(t.dataset.inc, (carrinho[t.dataset.inc] || 0) + 1);
+  else if (t.dataset.dec) mudar(t.dataset.dec, (carrinho[t.dataset.dec] || 0) - 1);
+});
+
+document.querySelectorAll('[data-wa]').forEach(function (a) {
+  a.href = linkWhats('Olá! Quero encomendar um produto. Estou procurando: ');
+});
+document.querySelectorAll('[data-ig]').forEach(function (a) { a.href = 'https://ig.me/m/' + INSTAGRAM; });
+$('waText').textContent = WHATSAPP_EXIBIDO;
+$('igText').textContent = '@' + INSTAGRAM;
+desenhar();
+</script>
+</body>
+</html>
